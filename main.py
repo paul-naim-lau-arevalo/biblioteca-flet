@@ -108,6 +108,8 @@ def main(page: ft.Page):
 
     # Actualizar datos después de prestar o devolver
     vista_prestamos.al_cambiar = actualizar_datos
+    vista_libros.al_cambiar = actualizar_datos
+    vista_usuarios.al_cambiar = actualizar_datos
 
     def cambio_de_pestana(e):
         for vista in (vista_libros, vista_usuarios, vista_prestamos):
