@@ -55,6 +55,14 @@ class PruebasBiblioteca(unittest.TestCase):
         with self.assertRaises(BibliotecaError):
             self.b.devolver("L1")
 
+    def test_limite_de_tres_prestamos(self):
+        for i in range(2, 5):
+            self.b.agregar_libro(f"L{i}", f"Libro {i}", "Autor", "2000")
+        for codigo in ("L1", "L2", "L3"):
+            self.b.prestar(codigo, "8-123-456")
+        with self.assertRaises(BibliotecaError):
+            self.b.prestar("L4", "8-123-456")
+
 
 if __name__ == "__main__":
     unittest.main()

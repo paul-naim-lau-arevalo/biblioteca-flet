@@ -132,5 +132,19 @@ def main(page: ft.Page):
                     tabs=[
                         ft.Tab(label="Ingreso de Libros"),
                         ft.Tab(label="Ingreso de Usuarios"),
-                        ft.Tab(label="Préstamos y Devoluciones
+                        ft.Tab(label="Préstamos y Devoluciones"),
+                    ],
+                ),
+                ft.TabBarView(
+                    expand=True,
+                    controls=[vista_libros, vista_usuarios, vista_prestamos],
+                ),
+            ],
+        ),
+    )
 
+    page.add(dashboard, tabs)
+
+
+if __name__ == "__main__":
+    ft.run(main)
